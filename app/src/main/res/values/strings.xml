@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">RTS Desert Ops</string>
+    <string name="btn_select_all">تحديد الكل</string>
+    <string name="btn_spawn_tank">+ دبابة</string>
+    <string name="btn_center">مركز</string>
+    <string name="btn_quality_med">دقة 80%</string>
+    <string name="btn_quality_high">دقة 100%</string>
+    <string name="btn_quality_low">دقة 65%</string>
+    <string name="hint_controls">لمسة للتحريك/الهجوم • سحب للكاميرا • تقريب بإصبعين</string>
+</resources>
