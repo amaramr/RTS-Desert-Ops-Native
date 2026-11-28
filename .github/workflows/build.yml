@@ -30,7 +30,7 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build High-Performance APK (C++ -O3 Optimized)
-        run: gradle assembleDebug --no-daemon
+        run: gradle :app:assembleDebug --no-daemon
 
       - name: Upload Ready-to-Install APK
         uses: actions/upload-artifact@v4
