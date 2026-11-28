@@ -1,0 +1,291 @@
+/* ==========================================================================
+   المكوّنات القابلة لإعادة الاستخدام (Buttons, Cards, Panels, Switches, Overlays)
+   ========================================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    cursor: pointer;
+    color: var(--color-text-on-accent);
+    transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn-accent,
+.btn-primary {
+    background: linear-gradient(180deg, var(--color-accent), var(--color-accent-dark));
+    color: var(--color-text-on-accent);
+    box-shadow: var(--shadow-btn);
+}
+
+.btn-primary {
+    padding: 12px 20px;
+    font-size: 14px;
+    border-radius: var(--radius-md);
+}
+
+.btn-dark {
+    background: var(--color-surface-soft);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+}
+
+.btn-ghost {
+    background: var(--color-surface-ghost);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-strong);
+    padding: 10px 16px;
+    font-size: 13px;
+    border-radius: var(--radius-md);
+}
+
+.btn-danger {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+    border: 1px solid rgba(239, 83, 80, 0.35);
+}
+
+.btn-mini {
+    flex: 1;
+    padding: 7px 8px;
+    font-size: 11px;
+    background: var(--color-surface-ghost);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+}
+
+.btn-file {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--color-accent-soft);
+    border: 1px dashed var(--color-accent-border);
+    color: var(--color-accent-light);
+    border-radius: var(--radius-sm);
+    padding: 9px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+}
+
+.btn-file:active {
+    transform: scale(0.97);
+}
+
+.badge {
+    display: inline-block;
+    background: var(--color-accent-soft);
+    color: var(--color-accent-light);
+    border: 1px solid var(--color-accent-border);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(8px);
+}
+
+.panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    box-shadow: var(--shadow-panel);
+}
+
+.panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-accent-light);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--color-divider);
+}
+
+.divider {
+    height: 1px;
+    background: var(--color-divider);
+    margin: 12px 0;
+}
+
+/* مفتاح التبديل العصري (Toggle Switch) */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch-slider {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background: var(--color-surface-input);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    transition: background 0.2s ease;
+}
+
+.switch-slider::before {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 2px;
+    top: 2px;
+    background: var(--color-text-secondary);
+    border-radius: 50%;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.switch input:checked + .switch-slider {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent);
+}
+
+.switch input:checked + .switch-slider::before {
+    transform: translateX(20px);
+    background: var(--color-accent);
+}
+
+/* نافذة التغطية (تنبيه التدوير أو خطأ التحميل) */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: radial-gradient(circle at center, var(--color-bg-radial-top), var(--color-bg-radial-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.modal-card {
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    border-color: var(--color-accent-border);
+}
+
+.modal-card h2 {
+    margin: 6px 0 8px;
+    font-size: 18px;
+}
+
+.modal-card p {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.phone-icon {
+    font-size: 38px;
+    margin-bottom: 4px;
+}
+
+/* إشعار حفظ سريع (Toast) */
+.toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--color-surface-elevated);
+    color: var(--color-success);
+    border: 1px solid var(--color-success-border);
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: var(--shadow-panel);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 200;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* بوابة قفل الوضع الأفقي الإجباري (تظهر فوراً إذا كان الهاتف عمودياً) */
+#force-landscape-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at center, var(--color-bg-radial-top), var(--color-bg-radial-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: pointer;
+}
+
+.gate-card {
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    border-color: var(--color-accent-border);
+}
+
+.gate-card h2 {
+    margin: 8px 0 8px;
+    font-size: 20px;
+}
+
+.gate-card p {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.gate-hint {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--color-text-muted);
+}
+
+.app-view {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}

@@ -1,0 +1,118 @@
+<div class="view-settings-scroll">
+    <main class="settings-shell">
+        <header class="settings-header">
+            <div class="settings-header-title">
+                <h1>إعدادات اللعبة</h1>
+                <span>كل التعديلات تُحفظ وتُطبَّق فوراً مع بقاء العرض أفقياً بالكامل</span>
+            </div>
+            <div class="settings-header-actions">
+                <button id="btn-back" class="btn btn-dark">رجوع →</button>
+                <button id="btn-go-play" class="btn btn-accent">دخول المعركة</button>
+            </div>
+        </header>
+
+        <div class="settings-grid">
+            <section class="card">
+                <div class="panel-title">الرسوم والأداء</div>
+
+                <div class="setting-row">
+                    <div class="setting-label">
+                        <strong>جودة العرض (الدقة)</strong>
+                        <small>تتحكم بدقة البكسل DPR ودقة الظلال</small>
+                    </div>
+                    <select id="quality-select" class="setting-select">
+                        <option value="low">منخفضة (60 FPS أقصى أداء)</option>
+                        <option value="medium">متوسطة (DPR 1.0)</option>
+                        <option value="high">عالية (DPR 1.25 متوازنة)</option>
+                        <option value="ultra">فائقة (DPR 1.5)</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-label">
+                        <strong>الظلال الديناميكية</strong>
+                        <small>ظلال الدبابة والمبنى بتحديث ذكي عند الحركة</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-shadows" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-label">
+                        <strong>دخان المحرك والآثار</strong>
+                        <small>عادم الديزل، الغبار، وآثار الجنازير</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-effects" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-label">
+                        <strong>حلقة التحديد ونطاق الرمي</strong>
+                        <small>عرض دائرة التحديد ودائرة نطاق الـ 14.5 متر</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-ring" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="panel-title">المظهر والعرض</div>
+
+                <div class="setting-row">
+                    <div class="setting-label">
+                        <strong>سمة الألوان</strong>
+                        <small>مفصولة بالكامل في styles/colors.css</small>
+                    </div>
+                    <select id="theme-select" class="setting-select">
+                        <option value="dark">الوضع الداكن (ليلي)</option>
+                        <option value="light">الوضع الفاتح (نهاري)</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-label">
+                        <strong>قفل الوضع الأفقي الإجباري</strong>
+                        <small>يبقي كل الصفحات أفقية وملء الشاشة دائماً</small>
+                    </div>
+                    <button id="btn-settings-lock" class="btn btn-dark">تثبيت أفقي ⛶</button>
+                </div>
+            </section>
+
+            <section class="card card-wide">
+                <div class="panel-title">المجسمات ثلاثية الأبعاد (.glb)</div>
+                <div class="glb-group">
+                    <div class="glb-actions">
+                        <label class="btn-file">
+                            استيراد دبابة مخصصة (.glb)
+                            <input type="file" id="input-glb-tank" accept=".glb,.gltf" hidden>
+                        </label>
+                        <label class="btn-file">
+                            استيراد مبنى مخصص (.glb)
+                            <input type="file" id="input-glb-building" accept=".glb,.gltf" hidden>
+                        </label>
+                        <button id="btn-restore-models" class="btn btn-dark">استعادة T-90 والمبنى</button>
+                    </div>
+
+                    <div id="glb-adjust-row" class="glb-adjust-row hidden">
+                        <button id="btn-glb-rot" class="btn btn-mini">تدوير الدبابة المخصصة 90°</button>
+                        <button id="btn-glb-smaller" class="btn btn-mini">تصغير −</button>
+                        <button id="btn-glb-bigger" class="btn btn-mini">تكبير +</button>
+                    </div>
+
+                    <div id="glb-status" class="glb-status"></div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="settings-footer">
+            <button id="btn-reset-defaults" class="btn btn-danger">استعادة جميع الإعدادات الافتراضية</button>
+        </footer>
+    </main>
+</div>

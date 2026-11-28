@@ -1,0 +1,49 @@
+<canvas id="glCanvas"></canvas>
+
+<div id="ui-layer">
+    <div id="top-bar">
+        <div id="health-box">
+            <div class="health-header">
+                <span id="building-status-text">المبنى العسكري: 100% — سليم</span>
+            </div>
+            <div class="health-track">
+                <div id="building-health-bar" style="width: 100%;"></div>
+            </div>
+        </div>
+
+        <div id="action-buttons">
+            <button id="btn-fire" class="btn btn-accent">استهداف المبنى</button>
+            <button id="btn-focus-tank" class="btn btn-dark">الدبابة</button>
+            <button id="btn-reset" class="btn btn-dark">إعادة</button>
+            <button id="btn-fullscreen" class="btn btn-dark">أفقي ⛶</button>
+            <button id="btn-go-settings" class="btn btn-dark">الإعدادات</button>
+            <button id="btn-go-home" class="btn btn-dark">الرئيسية</button>
+            <button id="btn-debug" class="btn btn-dark">التشخيص</button>
+        </div>
+
+        <div id="fps-badge">FPS: --</div>
+    </div>
+
+    <div id="hd-stream-badge" class="hidden">جاري ترقية الجودة في الخلفية...</div>
+
+    <div id="control-hint">
+        لمس الأرض: مسار ذكي (أو رجوع قريب) • لمس المبنى: قصف (حتى أثناء الحركة) • السحب: كاميرا
+    </div>
+
+    <div id="debug-panel" class="panel hidden">
+        <div class="panel-title">وضع التشخيص (Debug)</div>
+        <div class="debug-grid">
+            <span>FPS الفعلي / الهدف:</span><strong id="dbg-fps">-- / 60</strong>
+            <span>زمن الإطار (ms):</span><strong id="dbg-frame">--</strong>
+            <span>عدد Draw Calls:</span><strong id="dbg-calls">--</strong>
+            <span>المثلثات المرسومة:</span><strong id="dbg-tris">--</strong>
+            <span>نسبة البكسل (DPR):</span><strong id="dbg-dpr">--</strong>
+            <span>مجمع الكائنات (Pool):</span><strong id="dbg-pool">0/0/0</strong>
+            <span>موقع الدبابة:</span><strong id="dbg-pos">0, 0</strong>
+            <span>السرعة / النطاق:</span><strong id="dbg-speed">0.0 م/ث</strong>
+            <span>جودة الخامات:</span><strong id="dbg-tex">منخفضة (فورية)</strong>
+            <span>حالة الدبابة:</span><strong id="dbg-state">ثابتة</strong>
+        </div>
+        <button id="btn-close-debug" class="btn btn-dark btn-full-width">إخفاء</button>
+    </div>
+</div>

@@ -1,0 +1,96 @@
+/* ==========================================================================
+   ملف الألوان فقط (Colors & Themes)
+   عدّل أي لون هنا وسيتغيّر تلقائياً في جميع صفحات المشروع (الرئيسية، اللعب، الإعدادات)
+   ========================================================================== */
+
+:root {
+    /* الخلفيات الأساسية والأسطح */
+    --color-bg-page: #141210;
+    --color-bg-radial-top: #262018;
+    --color-bg-radial-bottom: #110f0c;
+    --color-surface: rgba(24, 22, 19, 0.92);
+    --color-surface-soft: rgba(18, 17, 15, 0.78);
+    --color-surface-elevated: rgba(34, 31, 27, 0.94);
+    --color-surface-input: #272522;
+    --color-surface-ghost: rgba(255, 255, 255, 0.08);
+    --color-surface-hint: rgba(16, 15, 13, 0.68);
+
+    /* النصوص */
+    --color-text-primary: #f3efe6;
+    --color-text-secondary: #cfc5b1;
+    --color-text-muted: #a69c88;
+    --color-text-on-accent: #ffffff;
+    --color-text-debug: #d7f5c5;
+
+    /* الألوان الرئيسية والتمييز (العسكري الصحراوي) */
+    --color-accent: #dc8320;
+    --color-accent-dark: #b35d0e;
+    --color-accent-light: #f0b15d;
+    --color-accent-soft: rgba(220, 131, 32, 0.16);
+    --color-accent-border: rgba(220, 131, 32, 0.48);
+
+    /* الحدود والفواصل */
+    --color-border: rgba(255, 255, 255, 0.15);
+    --color-border-strong: rgba(255, 255, 255, 0.24);
+    --color-divider: rgba(255, 255, 255, 0.11);
+
+    /* ألوان الحالة (الصحة، الأداء، التحذيرات) */
+    --color-success: #66bb6a;
+    --color-success-dark: #43a047;
+    --color-success-soft: rgba(102, 187, 106, 0.16);
+    --color-success-border: rgba(102, 187, 106, 0.45);
+    --color-warning: #ffa726;
+    --color-warning-dark: #ef6c00;
+    --color-danger: #ef5350;
+    --color-danger-dark: #c62828;
+    --color-danger-soft: rgba(239, 83, 80, 0.16);
+
+    /* الظلال */
+    --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.55);
+    --shadow-panel: 0 10px 28px rgba(0, 0, 0, 0.48);
+    --shadow-btn: 0 3px 10px rgba(0, 0, 0, 0.32);
+
+    /* الزوايا الدائرية الموحّدة */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-pill: 999px;
+}
+
+/* الوضع الفاتح (النهاري) — قابل للتبديل من الإعدادات أو الصفحة الرئيسية */
+[data-theme="light"] {
+    --color-bg-page: #ede5d6;
+    --color-bg-radial-top: #f7f1e5;
+    --color-bg-radial-bottom: #dfd3bd;
+    --color-surface: rgba(252, 248, 240, 0.94);
+    --color-surface-soft: rgba(250, 245, 236, 0.86);
+    --color-surface-elevated: rgba(255, 252, 246, 0.98);
+    --color-surface-input: #efe7d8;
+    --color-surface-ghost: rgba(65, 52, 34, 0.08);
+    --color-surface-hint: rgba(248, 242, 231, 0.86);
+
+    --color-text-primary: #241e16;
+    --color-text-secondary: #4c4132;
+    --color-text-muted: #756752;
+    --color-text-on-accent: #ffffff;
+    --color-text-debug: #2d6a31;
+
+    --color-accent: #c96f12;
+    --color-accent-dark: #9e5208;
+    --color-accent-light: #b8620d;
+    --color-accent-soft: rgba(201, 111, 18, 0.13);
+    --color-accent-border: rgba(201, 111, 18, 0.42);
+
+    --color-border: rgba(45, 36, 24, 0.14);
+    --color-border-strong: rgba(45, 36, 24, 0.24);
+    --color-divider: rgba(45, 36, 24, 0.10);
+
+    --color-success: #2e7d32;
+    --color-success-dark: #1b5e20;
+    --color-success-soft: rgba(46, 125, 50, 0.12);
+    --color-success-border: rgba(46, 125, 50, 0.36);
+
+    --shadow-card: 0 14px 36px rgba(56, 44, 26, 0.16);
+    --shadow-panel: 0 8px 22px rgba(56, 44, 26, 0.14);
+    --shadow-btn: 0 2px 8px rgba(56, 44, 26, 0.16);
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="screen-orientation" content="landscape">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>العمليات الصحراوية — T-90 (Three.js r187 أوفلاين)</title>
+    <link rel="manifest" href="manifest.json">
+
+    <!-- خريطة الاستيراد المحلية (Import Map) + تحميل مسبق فوري للمحرك والأصول -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./libs/three.module.js",
+            "three/addons/": "./libs/"
+        }
+    }
+    </script>
+    <link rel="modulepreload" href="./libs/three.core.js">
+    <link rel="modulepreload" href="./libs/three.module.js">
+    <link rel="modulepreload" href="./libs/loaders/GLTFLoader.js">
+    <link rel="preload" href="./assets/t90_rigged.glb" as="fetch" crossorigin>
+    <link rel="preload" href="./assets/t90_body_hd.webp" as="image">
+    <link rel="preload" href="./assets/t90_body_normal.webp" as="image">
+
+    <!-- ملفات الألوان والتصميم المفصولة (محلية 100%) -->
+    <link rel="stylesheet" href="styles/colors.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/page-splash.css">
+    <link rel="stylesheet" href="styles/page-home.css">
+    <link rel="stylesheet" href="styles/page-game.css">
+    <link rel="stylesheet" href="styles/page-settings.css">
+</head>
+<body>
+    <!-- بوابة الوضع الأفقي الإجبارية -->
+    <div id="force-landscape-gate" class="hidden">
+        <div class="card gate-card">
+            <div class="phone-icon">📱↻</div>
+            <div class="badge">الوضع الأفقي إجباري</div>
+            <h2>يرجى العودة للوضع الأفقي</h2>
+            <p id="gate-desc">توقف العرض الأفقي. اضغط الزر بالأسفل لإرجاع الشاشة أفقياً فوراً في جميع الصفحات.</p>
+            <button id="btn-force-landscape" class="btn btn-primary" style="width:100%;">تحويل للوضع الأفقي ↻</button>
+            <div id="gate-hint" class="gate-hint">أو قم بتدوير الهاتف أفقياً وستختفي الشاشة تلقائياً</div>
+        </div>
+    </div>
+
+    <!-- حاويات الصفحات المستقلة -->
+    <section id="view-splash" class="app-view hidden"></section>
+    <section id="view-home" class="app-view hidden"></section>
+    <section id="view-game" class="app-view hidden"></section>
+    <section id="view-settings" class="app-view hidden"></section>
+
+    <!-- إشعار حفظ سريع -->
+    <div id="toast-msg" class="toast">تم الحفظ</div>
+
+    <!-- تنبيه خطأ التحميل -->
+    <div id="load-error" class="modal-overlay hidden">
+        <div class="card modal-card">
+            <div class="badge">وضع أوفلاين 100%</div>
+            <h2>تعذّر تشغيل محرك Three.js</h2>
+            <p id="load-error-details">يرجى تشغيل اللعبة عبر خادم محلي (Local HTTP Server) والتأكد من وجود مجلد libs/.</p>
+        </div>
+    </div>
+
+    <!-- الوحدات الأساسية المحلية -->
+    <script src="src/core/settingsStore.js"></script>
+    <script src="src/core/orientation.js"></script>
+    <script src="src/core/preloader.js"></script>
+    <script src="src/core/textureStreamer.js"></script>
+    <script src="src/core/router.js"></script>
+    <script src="src/core/geometryUtils.js"></script>
+    <script src="src/core/assetCache.js"></script>
+
+    <!-- وحدات المحرك ثلاثي الأبعاد -->
+    <script src="src/textures/proceduralTextures.js"></script>
+    <script src="src/effects/effects.js"></script>
+    <script src="src/environment/terrain.js"></script>
+    <script src="src/environment/building.js"></script>
+    <script src="src/units/tank.js"></script>
+    <script src="src/input/controls.js"></script>
+    <script src="src/ui/hud.js"></script>
+
+    <!-- منطق الصفحات المستقلة -->
+    <script src="src/pages/splashPage.js"></script>
+    <script src="src/pages/homePage.js"></script>
+    <script src="src/pages/settingsPage.js"></script>
+    <script src="src/pages/gamePage.js"></script>
+
+    <!-- نقطة الإقلاع -->
+    <script src="src/app.js"></script>
+    <script>
+    if (window.location && window.location.protocol === 'file:') {
+        window.addEventListener('DOMContentLoaded', function () {
+            var box = document.getElementById('load-error');
+            var det = document.getElementById('load-error-details');
+            if (box) box.classList.remove('hidden');
+            if (det) det.textContent = 'أنت تفتح index.html مباشرة كملف (file://). المتصفح يمنع تشغيل وحدات JavaScript والـ 3D بدون خادم محلي (Local HTTP Server).';
+        });
+    }
+    </script>
+</body>
+</html>

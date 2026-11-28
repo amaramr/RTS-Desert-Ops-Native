@@ -1,0 +1,69 @@
+/* ==========================================================================
+   تصميم شاشة البدء الأولى (pages/splash.html) — تفتح فوراً في أقل من 50ms!
+   ========================================================================== */
+
+.view-splash {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 35%, var(--color-bg-radial-top), var(--color-bg-radial-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.splash-card {
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    border-color: var(--color-accent-border);
+    padding: 26px 24px;
+}
+
+.splash-card h1 {
+    margin: 12px 0 8px;
+    font-size: 26px;
+}
+
+.splash-sub {
+    margin: 0 0 20px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.btn-start-big {
+    width: 100%;
+    padding: 15px 24px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+}
+
+.preload-bar-wrap {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+}
+
+.preload-track {
+    width: 100%;
+    height: 5px;
+    background: var(--color-surface-ghost);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.preload-fill {
+    height: 100%;
+    width: 8%;
+    background: linear-gradient(90deg, var(--color-accent-dark), var(--color-accent-light));
+    transition: width 0.25s ease;
+}
+
+.preload-text {
+    font-size: 11px;
+    color: var(--color-text-muted);
+}

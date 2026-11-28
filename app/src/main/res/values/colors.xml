@@ -1,8 +1,0 @@
-<resources>
-    <color name="hud_bg">#B3141A21</color>
-    <color name="hud_stroke">#4D66D9EF</color>
-    <color name="hud_accent">#EAB308</color>
-    <color name="hud_green">#22C55E</color>
-    <color name="hud_text">#F8FAFC</color>
-    <color name="hud_text_dim">#CBD5E1</color>
-</resources>
